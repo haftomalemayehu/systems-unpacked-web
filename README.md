@@ -10,11 +10,11 @@ Production site: https://systems-unpacked.com/
 - `about/index.html` — publication mission and engineering approach
 - `projects/index.html` — reference architectures, project concepts, and guides
 - `blog/index.html` — upcoming technical article topics (not published full articles)
-- `resume/index.html` — public resume viewer and PDF download
+- `resume/index.html` — public resume viewer (not linked from site navigation)
 - `contact/index.html` — public contact information
 - `privacy/index.html` and `terms/index.html` — legal information
 - `assets/styles.css` — shared styling
-- `assets/resume/` — intentionally public resume PDF and QR SVG
+- `assets/resume/` — intentionally public resume PDF, plus the homepage LinkedIn QR SVG
 
 ## Local preview
 
