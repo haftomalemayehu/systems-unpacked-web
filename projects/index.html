@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Projects — Systems Unpacked: practical AI project guides and templates to build expertise." />
+    <meta name="description" content="Projects by Haftom Alemayehu: IAC-Agent, a gated control plane for AI-assisted Terraform, plus AWS reference architectures." />
     <meta property="og:title" content="Projects | Systems Unpacked">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://systems-unpacked.com/projects/">
+  <meta property="og:url" content="https://systemsunpacked.com/projects/">
   <title>Projects | Systems Unpacked</title>
-    <link rel="canonical" href="https://systems-unpacked.com/projects/">
+    <link rel="canonical" href="https://systemsunpacked.com/projects/">
   <link rel="stylesheet" href="/assets/styles.css" />
   </head>
   <body>
@@ -26,166 +26,50 @@
       <main>
         <section class="page-header container">
           <p class="eyebrow">Projects</p>
-          <h1>Explore Our <span class="project-heading-accent">Projects</span></h1>
-          <p class="project-header-description">Explore reference architectures, educational guides, and engineering concepts with clearly stated implementation maturity.</p>
+          <h1><span class="project-heading-accent">Projects</span></h1>
+          <p class="project-header-description">Infrastructure, platform, and AI-tooling work, with the design decisions behind it.</p>
         </section>
 
-        <section class="section container" aria-labelledby="portfolio-status-heading"><div class="content-panel"><p class="eyebrow">PORTFOLIO EVIDENCE</p><h2 id="portfolio-status-heading">Explore by engineering discipline and maturity</h2><p>These materials include reference designs, educational guides and proposed implementations. An architecture diagram or example workflow does not by itself establish that a system is deployed in production.</p><div class="knowledge-grid"><article><h3>Cloud architecture</h3><p><strong>Status: Reference architecture.</strong> AWS Batch on Fargate, Step Functions, Lambda, S3 and Terraform. <a href="#aws-microservices">Explore design</a>.</p></article><article><h3>Platform engineering</h3><p><strong>Status: Educational guide.</strong> CI/CD pipelines, delivery gates and operational patterns. <a href="#cicd-heading">Explore CI/CD</a>.</p></article><article><h3>AI and automation</h3><p><strong>Status: Project concepts / guides.</strong> RAG, agent workflows, JARVIS and guardrails. Review each concept before treating it as an implemented system.</p></article></div><p>Evidence standards: document the problem, decisions, implementation, security, tests, operational behavior and verified outcomes. <a href="/knowledge/">Learning guides</a> and <a href="/references/">third-party references</a> are separate from portfolio evidence.</p></div></section>
-<section class="section container" aria-labelledby="knowledge-link-heading"><div class="content-panel"><p class="eyebrow">Engineering Knowledge Base</p><h2 id="knowledge-link-heading">Kubernetes, Cloud, DevOps &amp; System Design</h2><p>Explore deployment workflows, Kubernetes production troubleshooting, YAML structure, EKS repository organization, and foundational AWS, Docker, JavaScript, AI, and system-design topic maps.</p><p><a class="button button-primary" href="/knowledge/">Explore technical guides</a></p></div></section>
-        <section class="section container" aria-labelledby="references-link-heading"><div class="content-panel"><p class="eyebrow">References</p><h2 id="references-link-heading">Interactive Engineering Resources</h2><p>Explore curated third-party learning tools, starting with Protocol Explorer for networking fundamentals.</p><p><a href="/references/">Browse References</a></p></div></section>
-<section class="section container cicd-section" aria-labelledby="cicd-heading">
-          <div class="content-panel cicd-panel">
-            <p class="eyebrow">DevOps &amp; Cloud</p>
-            <h2 id="cicd-heading">CI/CD</h2>
-            <p>From a code change to a reliable release: understand the practices that keep teams building, testing, and delivering together.</p>
-            <div class="cicd-overview">
-              <div class="cicd-figure"><svg class="cicd-illustration" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680" role="img" aria-labelledby="title desc">
-<title id="title">DevOps &amp; Cloud</title><desc id="desc">A continuous DevOps infinity loop connecting Code, Build, Deploy, Server, and Monitor.</desc>
-<rect width="960" height="680" rx="24" fill="#fcf9f2"/><rect x="5" y="5" width="950" height="670" rx="22" fill="none" stroke="#142334" stroke-width="8"/>
-<text x="480" y="118" text-anchor="middle" font-family="Arial,sans-serif" font-size="82" font-weight="800" fill="#1c346f" stroke="#f6c2d3" stroke-width="5" paint-order="stroke">DEVOPS &amp; CLOUD</text>
-<path d="M135 155 Q480 133 825 155" fill="none" stroke="#73a9ee" stroke-width="5" stroke-linecap="round"/>
-<path d="M480 414 C378 264 210 294 210 418 C210 550 382 553 480 414 C578 275 750 280 750 418 C750 557 570 555 480 414" fill="none" stroke="#151b28" stroke-width="75" stroke-linecap="round"/>
-<path d="M480 414 C378 264 210 294 210 418 C210 550 382 553 480 414 C578 275 750 280 750 418 C750 557 570 555 480 414" fill="none" stroke="#e9c8f6" stroke-width="65" stroke-linecap="round"/>
-<path d="M210 418 C210 310 340 290 428 358" fill="none" stroke="#bde4fa" stroke-width="65"/><path d="M210 420 C210 502 298 545 382 503" fill="none" stroke="#fac8df" stroke-width="65"/><path d="M565 343 C666 278 750 326 750 418" fill="none" stroke="#fbd8b2" stroke-width="65"/><path d="M750 418 C750 520 664 545 584 490" fill="none" stroke="#c7f2c3" stroke-width="65"/>
-<path d="M480 414 C378 264 210 294 210 418 C210 550 382 553 480 414 C578 275 750 280 750 418 C750 557 570 555 480 414" fill="none" stroke="#1b2530" stroke-width="5" stroke-linecap="round"/>
-<g fill="#111b2c" font-family="Georgia,serif" font-style="italic" font-size="36"><text x="105" y="427">Code</text><text x="294" y="430">Build</text><text x="598" y="430">Deploy</text><text x="790" y="427">Server</text><text x="620" y="609">Monitor</text></g>
-<g stroke="#192332" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M154 365 V302 M154 330 H187 V365 M154 302 L133 281 M187 365 L207 343"/><circle cx="154" cy="302" r="8" fill="#cdeaff"/><circle cx="187" cy="365" r="8" fill="#f5c8de"/><circle cx="133" cy="281" r="8" fill="#cdeaff"/><circle cx="207" cy="343" r="8" fill="#cdeaff"/><path d="M335 280 h60 v42 h-60z" fill="#cfe9fb"/><path d="M342 268 l9 -16 10 16 17 -2 2 17 16 10 -12 12 2 18 -17 -1 -12 13 -12 -14 -17 -1 2 -18 -12 -12 16 -10z" transform="translate(55,-10) scale(.7)" fill="#f6cce0"/><path d="M610 286 l34 -16 35 16 v37 l-35 18 -34 -18z" fill="#b9dcf7"/><path d="M610 286 l34 16 35 -16 M644 302 v39"/><path d="M797 345 h54 v80 h-54z" fill="#d8d9e8"/><path d="M807 360 h33 M807 374 h33 M807 388 h25"/><path d="M622 552 v-48 l13 22 13 -35 13 44 13 -20 13 11 h28"/><path d="M735 292 q-20 -22 -40 0 q-28 -5 -29 20 h93 q1 -23 -24 -20z" fill="#d3effb"/></g>
-</svg></div>
-              <div class="cicd-notes">
-                <article>
-                  <h3>What is DevOps?</h3>
-                  <p>A culture and set of practices joining development and operations to deliver software frequently and reliably, with shared ownership.</p>
-                </article>
-                <article>
-                  <h3>What are the core practices?</h3>
-                  <p>Version control, continuous integration, automated testing, continuous delivery, infrastructure as code, observability, and fast feedback.</p>
-                </article>
-                <article>
-                  <h3>CI, delivery, or deployment?</h3>
-                  <dl class="cicd-definitions">
-                    <div><dt>Continuous integration</dt><dd>Merge and validate changes frequently with automated builds and tests.</dd></div>
-                    <div><dt>Continuous delivery</dt><dd>Keep releases deployable, with approval before production.</dd></div>
-                    <div><dt>Continuous deployment</dt><dd>Automatically release passing changes to production.</dd></div>
-                  </dl>
-                </article>
-              </div>
-            </div>
-            <div class="cicd-workflow">
-              <h3>A typical delivery pipeline</h3>
-              <p class="cicd-flow">Code &rarr; Build &amp; test &rarr; Deploy to staging &rarr; Release to production</p>
-              <ol class="bullet-list">
-                <li><strong>Integrate.</strong> Push changes and open a pull request for review.</li>
-                <li><strong>Validate.</strong> Automatically run builds, tests, and code quality checks.</li>
-                <li><strong>Package.</strong> Create a versioned artifact that can be promoted across environments.</li>
-                <li><strong>Deliver.</strong> Deploy to staging, verify the release, and approve the production rollout, or automate it after checks pass.</li>
-                <li><strong>Monitor.</strong> Check application health after deployment and roll back if needed.</li>
+        <section class="section container" id="iac-agent" aria-labelledby="iac-agent-heading">
+          <div class="content-panel iac-case">
+            <p class="eyebrow">Featured project · In active development</p>
+            <h2 id="iac-agent-heading">IAC-Agent: a gated control plane for AI-assisted Terraform</h2>
+            <p class="lede">AI coding agents can write Terraform quickly, but nobody should let them apply it unchecked. I built IAC-Agent so that every infrastructure change, whoever or whatever wrote it, goes through the same deterministic pipeline: schema-checked, linted, security-scanned, tested, planned, risk-scored, and held at a human approval gate before anything touches a cloud account.</p>
+            <p class="iac-links"><a class="button button-primary" href="https://github.com/haftomalemayehu/IAC-Agent" target="_blank" rel="noopener">View the repo on GitHub</a></p>
+
+            <figure class="iac-diagram">
+              <ol class="iac-flow" aria-label="IAC-Agent change pipeline">
+                <li><span class="iac-step">01</span><strong>Propose</strong><span>An engineer or AI agent opens a pull request with a Terraform change.</span></li>
+                <li><span class="iac-step">02</span><strong>Discover</strong><span>Read the repository layout and verify resources against the real provider schema.</span></li>
+                <li><span class="iac-step">03</span><strong>Verify</strong><span>fmt · validate · TFLint · Checkov · OPA policy · terraform test</span></li>
+                <li><span class="iac-step">04</span><strong>Plan &amp; score</strong><span>Plan JSON, SHA-256 plan hash, replacement/destroy risk, and cost delta. The evidence is posted to the PR.</span></li>
+                <li class="iac-gate"><span class="iac-step">05</span><strong>Approval gate</strong><span>Human sign-off is required for destroy, replacement, state, IAM, network, KMS, database, and large cost changes.</span></li>
+                <li class="iac-off"><span class="iac-step">06</span><strong>Apply</strong><span>Disabled by default. Only the exact approved plan hash may ever run.</span></li>
               </ol>
+              <figcaption>The LLM's reasoning is advisory. Terraform CLI output, provider schemas, policy checks, tests, and human approval are authoritative.</figcaption>
+            </figure>
+
+            <h3>Key decisions</h3>
+            <div class="knowledge-grid iac-decisions">
+              <article><h4>Deterministic tools outrank the model</h4><p>The agent can draft and explain, but only tool output counts as evidence. A change the model calls "safe" still has to pass every check.</p></article>
+              <article><h4>Four outcomes, never assumed success</h4><p>Every check resolves to PASS, FAIL, BLOCKED, or NOT RUN. A missing tool shows up as NOT RUN, never as a silent pass.</p></article>
+              <article><h4>Plan-hash lineage</h4><p>The PR review, the human approval, and any future apply are all bound to the same SHA-256 plan hash, so nothing other than the reviewed plan can run.</p></article>
+              <article><h4>Apply is off by default</h4><p>The system does not mutate live infrastructure on its own. Destructive and state-changing operations are blocked without explicit approval.</p></article>
+              <article><h4>Pinned toolchain</h4><p><code>.tool-versions</code> pins Terraform 1.6.6, TFLint 0.52.0, Checkov 2.3.365, and Infracost 0.10.39, so a silent upgrade can't change gate behavior between laptop and CI.</p></article>
+              <article><h4>Control plane in code, not prompts</h4><p>A Java / Spring Boot service owns approval, execution state, and a controlled Terraform runner, with JSON-schema contracts and a PostgreSQL-backed runner ledger that uses atomic claims.</p></article>
             </div>
+
+            <h3>Stack</h3>
+            <p>Java 21 · Spring Boot · Terraform · TFLint · Checkov · OPA / Rego · Infracost · GitHub Actions · PostgreSQL · Flyway</p>
           </div>
-        </section>
-
-        <section class="section container">
-          <nav class="project-tabs" aria-label="Project topics" role="tablist">
-            <button type="button" role="tab" id="project-tab-0" aria-controls="project-panel-0" aria-selected="true" tabindex="0" data-project-tab="0"><span class="project-tab-top"><span class="project-tab-icon" aria-hidden="true">◈</span><span class="project-tab-number">01 / 03</span></span><span class="project-tab-title">5 Best AI Projects</span><span class="project-tab-description">Explore practical AI systems</span><span class="project-tab-arrow" aria-hidden="true">↗</span></button>
-            <button type="button" role="tab" id="project-tab-1" aria-controls="project-panel-1" aria-selected="false" tabindex="-1" data-project-tab="1"><span class="project-tab-top"><span class="project-tab-icon" aria-hidden="true">✦</span><span class="project-tab-number">02 / 03</span></span><span class="project-tab-title">JARVIS Interface</span><span class="project-tab-description">Build your personal AI agent</span><span class="project-tab-arrow" aria-hidden="true">↗</span></button>
-            <button type="button" role="tab" id="project-tab-2" aria-controls="project-panel-2" aria-selected="false" tabindex="-1" data-project-tab="2"><span class="project-tab-top"><span class="project-tab-icon" aria-hidden="true">⌘</span><span class="project-tab-number">03 / 03</span></span><span class="project-tab-title">Production Deployment</span><span class="project-tab-description">From code to production</span><span class="project-tab-arrow" aria-hidden="true">↗</span></button>
-          </nav>
-          <div class="project-frame">
-            <section role="tabpanel" id="project-panel-0" aria-labelledby="project-tab-0" data-project-panel="0">
-              <h2>5 Best AI Projects to Master AI</h2>
-              <div class="content-panel">
-            <p>These five practical projects cover core areas of modern AI infrastructure and applications. Each project is designed to teach an important pattern and give you implementation ideas, architecture guidance, and practical next steps.
-            </p>
-          </div>
-              <div class="posts-grid">
-              <article class="post-card"><h3>GitContext — RAG (Retrieval-Augmented Generation)</h3>
-              <p>Index code, docs, and design notes from a Git repository, then build a retrieval layer that provides precise, source-linked answers to developer queries.</p>
-              <span class="project-coming-soon">Detailed guide coming soon</span></article>
-            
-
-              <article class="post-card"><h3>ActionGraph — LLM-based workflow planner</h3>
-              <p>Map natural-language instructions into structured action graphs and executable plans, integrating planners, validators, and executors.</p>
-              <span class="project-coming-soon">Detailed guide coming soon</span></article>
-            
-
-              <article class="post-card"><h3>ResolveAI — Collaborative AI Agents</h3>
-              <p>Build agents that coordinate across tools and services to complete multi-step tasks reliably, with context management and recovery.</p>
-              <span class="project-coming-soon">Detailed guide coming soon</span></article>
-            
-
-              <article class="post-card"><h3>AgentShield — Guardrails for agents</h3>
-              <p>Design runtime guardrails, policy enforcement, and monitoring to keep autonomous agents safe, auditable, and compliant.</p>
-              <span class="project-coming-soon">Detailed guide coming soon</span></article>
-            
-
-              <article class="post-card"><h3>ModelRoute — Fine-tuning & routing</h3>
-              <p>Create a pipeline for fine-tuning models on domain data and routing requests to the best model based on cost, latency, and accuracy.</p>
-              <span class="project-coming-soon">Detailed guide coming soon</span></article>
-            </div>
-            </section>
-            <section role="tabpanel" id="project-panel-1" aria-labelledby="project-tab-1" data-project-panel="1" hidden>
-              <h2>How to Build Your Own JARVIS Interface</h2>
-              <article class="project-detail">
-              <h3>How to Build Your Own JARVIS Interface</h3>
-              <p>Build a voice-enabled personal AI agent in one weekend using nine practical steps. Give it a home, choose an agent framework and model, add your context and memory, then connect skills, tools, communication channels, and a custom interface.</p>
-              <h4>Nine steps to your own JARVIS</h4>
-              <ol>
-                <li><strong>Give it a home.</strong> Use an old laptop, Mac Mini, or cloud server.</li>
-                <li><strong>Install an agent.</strong> Use a framework such as Hermes Agent to turn an AI model into a tool-using agent.</li>
-                <li><strong>Choose its model.</strong> Select Claude, Codex, Gemini, or another supported model based on your needs.</li>
-                <li><strong>Teach it your context.</strong> Explain who you are, what you do, and how your business works. Avoid sharing unnecessary sensitive information.</li>
-                <li><strong>Add persistent memory.</strong> Consider Honcho AI or another memory system to retain useful context across conversations, with controls to inspect and delete it.</li>
-                <li><strong>Give it skills.</strong> Add focused capabilities for the specific jobs you want it to handle.</li>
-                <li><strong>Connect your tools.</strong> Integrate email, calendars, documents, or a browser with least-privilege permissions and approval gates for consequential actions.</li>
-                <li><strong>Connect communication and voice.</strong> Explore Slack, Telegram, or iMessage integrations where supported. Add Hermes Voice and an ElevenLabs voice for spoken interaction.</li>
-                <li><strong>Build the JARVIS interface.</strong> Use a design tool such as Claude to create a custom dashboard, then connect it to your agent and voice interface.</li>
-              </ol>
-              <p><strong>Weekend goal:</strong> A working prototype that can converse, remember approved context, and use connected tools. Production-grade security, reliability, and integrations require additional work.</p>
-            </article>
-            </section>
-            <section role="tabpanel" id="project-panel-2" aria-labelledby="project-tab-2" data-project-panel="2" hidden>
-              <h2>Production Deployment Explained</h2>
-              <article class="project-detail">
-              <h3>Production Deployment Explained</h3>
-              <p>
-                Here is how engineering teams take code from development to production. It all starts with a product manager creating user stories in Jira that explain what we're building and why — this is where requirements are defined. Engineers take those stories and start coding, commit changes to the GitHub repo, and merge them at the end of the sprint. CI pipelines such as Jenkins or GitLab CI build the application and run automated tests, while tools such as SonarQube analyze code quality and security. The code is packaged into Docker containers for consistent environments. QA tests in the dev environment to catch bugs, then features are deployed to staging/UAT for user acceptance testing. Finally, teams may use canary deployments for gradual rollout, feature flags to control feature exposure, and A/B testing to compare product variants while site reliability engineers monitor performance and respond to issues. The feature is now live for users — that’s generally how features reach your device.
-              </p>
-            </article>
-            </section>
-          </div>
-          <script>
-            (() => {
-              const tabs = [...document.querySelectorAll('[data-project-tab]')];
-              const panels = [...document.querySelectorAll('[data-project-panel]')];
-              function activate(index, focus = false) {
-                tabs.forEach((tab, i) => {
-                  const active = i === index;
-                  tab.setAttribute('aria-selected', String(active));
-                  tab.tabIndex = active ? 0 : -1;
-                  panels[i].hidden = !active;
-                });
-                if (focus) tabs[index].focus();
-              }
-              tabs.forEach((tab, i) => {
-                tab.addEventListener('click', () => activate(i));
-                tab.addEventListener('keydown', event => {
-                  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-                  event.preventDefault();
-                  const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 :
-                    (i + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
-                  activate(next, true);
-                });
-              });
-            })();
-          </script>
         </section>
 
         <section class="section container" id="aws-microservices" aria-labelledby="aws-microservices-heading">
           <div class="content-panel">
-            <p class="eyebrow">Cloud Architecture &amp; Infrastructure as Code</p>
+            <p class="eyebrow">Reference architecture · AWS &amp; Terraform</p>
             <h2 id="aws-microservices-heading">Scalable Cloud Microservices on AWS with Terraform</h2>
-            <p>Explore an event-driven architecture for containerized batch processing and serverless microservices using <strong>AWS Batch on Fargate, AWS Lambda, AWS Step Functions, Amazon S3, and Terraform</strong>.</p>
-            <h3>Reference architecture</h3>
+            <p>An event-driven architecture for containerized batch processing and serverless microservices using <strong>AWS Batch on Fargate, AWS Lambda, AWS Step Functions, Amazon S3, and Terraform</strong>.</p>
+            <h3>Data flow</h3>
             <p class="cicd-flow">Amazon S3 &rarr; AWS Lambda &rarr; AWS Step Functions &rarr; AWS Batch on Fargate &rarr; Amazon S3</p>
             <p>An S3 event can invoke Lambda to validate a request and start a Step Functions workflow. The workflow coordinates processing steps and submits containerized, resource-intensive jobs to AWS Batch using Fargate. Results and processing artifacts are stored in S3.</p>
             <h3>Core components</h3>
@@ -198,7 +82,14 @@
             </ul>
             <h3>Engineering considerations</h3>
             <p>Design for idempotent processing, least-privilege IAM, encrypted storage, bounded retries, workflow visibility, cost controls, and appropriate Fargate resource limits. Use Terraform plan review and approval before applying infrastructure changes.</p>
-            <p class="project-coming-soon">Reference architecture and implementation guide coming soon</p>
+          </div>
+        </section>
+
+        <section class="section container" aria-labelledby="more-work-heading">
+          <div class="content-panel">
+            <h2 id="more-work-heading">More on GitHub</h2>
+            <p><a href="https://github.com/haftomalemayehu/DevOps-Security-Agent-Skills" target="_blank" rel="noopener">DevOps-Security-Agent-Skills</a>: an agent-ready DevOps, security, and compliance knowledge base with 80+ skills covering Kubernetes, Terraform, AWS/Azure/GCP, container hardening, SOC 2/ISO 27001, and incident response.</p>
+            <p><a href="https://github.com/haftomalemayehu" target="_blank" rel="noopener">See all my repositories</a>. Learning notes and tutorials are on the <a href="/knowledge/">Knowledge</a> page.</p>
           </div>
         </section>
       </main>
@@ -210,13 +101,13 @@
               <span class="brand-mark">◆</span>
               <span>Systems Unpacked</span>
             </a>
-            <p class="footer-copy">Complex systems. Visually explained.</p>
+            <p class="footer-copy">Complex systems. Visually explained.</p><p class="footer-social"><a href="https://www.linkedin.com/in/haftomalemayehu/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/haftomalemayehu" target="_blank" rel="noopener">GitHub</a></p>
           </div>
           <div>
             <h3>Explore</h3>
             <ul>
               <li><a href="/about/">About</a></li>
-              <li><a href="/blog/">Blog</a></li>
+              <li><a href="/blog/">Articles</a></li>
               <li><a href="/contact/">Contact</a></li>
             </ul>
           </div>
@@ -229,7 +120,7 @@
           </div>
         </div>
         <div class="container footer-bottom">
-          <span>© 2026 Systems Unpacked</span>
+          <span>© 2026 Haftom Alemayehu</span>
         </div>
       </footer>
     </div>

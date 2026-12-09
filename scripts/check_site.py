@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = sorted(ROOT.rglob("index.html"))
 SKIP = {".git", ".github"}
-BASE = "https://systems-unpacked.com/"
+BASE = "https://systemsunpacked.com/"
 errors = []
 
 class Inspector(HTMLParser):

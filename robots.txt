@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://systems-unpacked.com/sitemap.xml
+Sitemap: https://systemsunpacked.com/sitemap.xml
