@@ -1,15 +1,17 @@
 # Systems Unpacked Website
 
-Public, static HTML/CSS website for **Systems Unpacked**, a cloud architecture, platform engineering, and AI systems publication and professional portfolio.
+Public, static HTML/CSS website for **Systems Unpacked**, the personal engineering portfolio of Haftom Alemayehu (cloud architecture, platform engineering, and AI-assisted infrastructure). Site copy is written in the first person.
 
-Production site: https://systems-unpacked.com/
+Production site: https://systemsunpacked.com/
 
 ## Site structure
 
-- `index.html` — homepage and featured engineering topics
-- `about/index.html` — publication mission and engineering approach
-- `projects/index.html` — reference architectures, project concepts, and guides
-- `blog/index.html` — upcoming technical article topics (not published full articles)
+- `index.html` — homepage, featured projects and writing
+- `about/index.html` — bio, focus areas, and how I work
+- `projects/index.html` — project case studies (IAC-Agent first), reference architectures; one status label per item, nothing "coming soon"
+- `knowledge/index.html` — learning notes and beginner guides (CI/CD fundamentals, JARVIS build guide, Kubernetes)
+- `references/index.html` — curated third-party resources
+- `blog/index.html` — published articles (only list finished pieces)
 - `resume/index.html` — public resume viewer (not linked from site navigation)
 - `contact/index.html` — public contact information
 - `privacy/index.html` and `terms/index.html` — legal information
