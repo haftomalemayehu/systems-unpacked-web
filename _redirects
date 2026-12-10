@@ -1,0 +1,3 @@
+/resume /about/ 301
+/resume/ /about/ 301
+/resume/* /about/ 301
