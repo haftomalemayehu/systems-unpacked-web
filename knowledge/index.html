@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Learning notes on Kubernetes, CI/CD, AWS, Docker, system design and AI agents.">
-<meta property="og:title" content="Engineering Knowledge Base | Systems Unpacked"><meta property="og:type" content="website"><meta property="og:url" content="https://systemsunpacked.com/knowledge/">
-<title>Engineering Knowledge Base | Systems Unpacked</title><link rel="canonical" href="https://systemsunpacked.com/knowledge/"><link rel="stylesheet" href="/assets/styles.css"></head>
+<meta name="description" content="Engineering field notes by Haftom Alemayehu: Kubernetes deployment, production troubleshooting, manifests and EKS repository layout.">
+<meta property="og:title" content="Engineering field notes | Haftom Alemayehu"><meta property="og:type" content="website"><meta property="og:url" content="https://systemsunpacked.com/knowledge/">
+<title>Engineering field notes | Haftom Alemayehu</title><link rel="canonical" href="https://systemsunpacked.com/knowledge/"><link rel="stylesheet" href="/assets/styles.css"></head>
 <body><div class="page-shell"><header class="topbar"><nav class="nav container" aria-label="Main navigation"><a class="brand" href="/" aria-label="Haftom Alemayehu, home"><span class="brand-mark" aria-hidden="true">HA</span><span class="brand-name">Haftom Alemayehu</span></a><details class="mobile-navigation"><summary aria-label="Toggle site navigation">Menu</summary><div class="mobile-nav-links"><a href="/projects/">Projects</a><a href="/blog/">Articles</a><a href="/knowledge/" class="active" aria-current="page">Knowledge</a><a href="/about/">About</a><a href="/contact/">Contact</a></div></details><div class="nav-links"><a href="/projects/">Projects</a><a href="/blog/">Articles</a><a href="/knowledge/" class="active" aria-current="page">Knowledge</a><a href="/about/">About</a><a href="/contact/">Contact</a></div></nav></header>
-<main class="container"><section class="page-header"><p class="eyebrow">Technical learning guides</p><h1>Engineering Knowledge Base</h1><p>Learning notes and practical workflows for cloud and software engineering. My project work is on the <a href="/projects/">Projects</a> page.</p></section>
-<section class="section" aria-labelledby="learning-paths-heading"><h2 id="learning-paths-heading">Choose a learning path</h2><div class="knowledge-grid"><article class="content-panel"><h3>Kubernetes Production Engineering</h3><p>Deployment → configuration → troubleshooting → operational verification.</p><p><a href="#k8s">Start Kubernetes guide</a></p></article><article class="content-panel"><h3>AWS &amp; Cloud Architecture</h3><p>Identity, networking, compute, data, reliability and cost.</p><p><a href="#topics">Explore cloud topic map</a></p></article><article class="content-panel"><h3>Platform &amp; DevOps</h3><p>Containers, CI/CD, Terraform, governance and operational practices.</p><p><a href="#platform-devops">Start CI/CD fundamentals</a></p></article><article class="content-panel"><h3>Software &amp; AI Engineering</h3><p>System design, AI agents and a hands-on personal-agent build.</p><p><a href="#guides">Open the guides</a></p></article></div></section><section class="section" aria-labelledby="k8s"><h2 id="k8s">Kubernetes: Deploy, Configure, Troubleshoot</h2><div class="knowledge-grid">
+<main class="container"><section class="page-header"><p class="eyebrow">Knowledge</p><h1>Engineering field notes</h1><p>Practical notes on running Kubernetes and AWS workloads: deployment, production troubleshooting, manifests, and repository layout. My project work is on the <a href="/projects/">Projects</a> page.</p></section>
+<section class="section" aria-labelledby="k8s"><h2 id="k8s">Kubernetes: deploy, configure, troubleshoot</h2><div class="knowledge-grid">
 <article class="content-panel"><h3>1. Deploy an application to Kubernetes</h3><p>Developer → CI build and tests → container image → Amazon ECR → Kubernetes Deployment → Service → Ingress / Load Balancer → Users.</p><ol><li>Build and test the application; create a container image.</li><li>Push the versioned image to a registry such as Amazon ECR.</li><li>Define a Deployment with image, replica count, resource requests and limits, and probes.</li><li>Apply manifests with <code>kubectl apply -f k8s/</code>.</li><li>Verify rollout, pods, Service endpoints, and external routing.</li><li>Use rolling updates and <code>kubectl rollout undo deployment/my-app</code> when needed.</li></ol><p><strong>Note:</strong> A Service is internal by default. External access requires appropriate networking and an Ingress controller or load balancer.</p></article>
 <article class="content-panel"><h3>2. Production troubleshooting</h3><p>Start with <code>kubectl get pods -A</code> and <code>kubectl describe pod &lt;pod&gt; -n &lt;namespace&gt;</code>; inspect events before changing resources.</p><ul class="bullet-list"><li><strong>Pending:</strong> scheduling constraints, CPU/memory requests, taints, PVCs, quotas.</li><li><strong>CrashLoopBackOff:</strong> previous logs, startup command, configuration, dependencies and probes.</li><li><strong>ImagePullBackOff:</strong> image name/tag, registry permissions, pull secrets and network access.</li><li><strong>Running but unavailable:</strong> readiness, Service selectors, EndpointSlices, ports, Ingress and DNS.</li><li><strong>High resource use:</strong> metrics, limits, HPA behavior, application profiling.</li><li><strong>Node or network issues:</strong> node conditions, CNI, NetworkPolicy and DNS.</li></ul><p>After remediation: <strong>fix → verify → monitor</strong>.</p></article>
 <article class="content-panel"><h3>3. Kubernetes YAML anatomy</h3><p>Common resource fields are <code>apiVersion</code>, <code>kind</code>, <code>metadata</code>, and <code>spec</code>. A Deployment's pod template is under <code>spec.template</code>.</p><pre><code>apiVersion: apps/v1
@@ -54,86 +54,5 @@ spec:
 │   └── outputs.tf
 └── README.md</code></pre><p>Separate application build, infrastructure provisioning, and Kubernetes deployment into independently reviewed CI/CD stages. Do not automatically run destructive Terraform applies or cluster mutations from untrusted pull requests.</p></article>
 </div></section>
-<section class="section cicd-section" id="platform-devops" aria-labelledby="cicd-heading">
-          <div class="content-panel cicd-panel">
-            <p class="eyebrow">Platform &amp; DevOps fundamentals</p>
-            <h2 id="cicd-heading">CI/CD</h2>
-            <p>From a code change to a reliable release: understand the practices that keep teams building, testing, and delivering together.</p>
-            <div class="cicd-overview">
-              <div class="cicd-figure"><svg class="cicd-illustration" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680" role="img" aria-labelledby="title desc">
-<title id="title">DevOps &amp; Cloud</title><desc id="desc">A continuous DevOps infinity loop connecting Code, Build, Deploy, Server, and Monitor.</desc>
-<rect width="960" height="680" rx="24" fill="#fcf9f2"/><rect x="5" y="5" width="950" height="670" rx="22" fill="none" stroke="#142334" stroke-width="8"/>
-<text x="480" y="118" text-anchor="middle" font-family="Arial,sans-serif" font-size="82" font-weight="800" fill="#1c346f" stroke="#f6c2d3" stroke-width="5" paint-order="stroke">DEVOPS &amp; CLOUD</text>
-<path d="M135 155 Q480 133 825 155" fill="none" stroke="#73a9ee" stroke-width="5" stroke-linecap="round"/>
-<path d="M480 414 C378 264 210 294 210 418 C210 550 382 553 480 414 C578 275 750 280 750 418 C750 557 570 555 480 414" fill="none" stroke="#151b28" stroke-width="75" stroke-linecap="round"/>
-<path d="M480 414 C378 264 210 294 210 418 C210 550 382 553 480 414 C578 275 750 280 750 418 C750 557 570 555 480 414" fill="none" stroke="#e9c8f6" stroke-width="65" stroke-linecap="round"/>
-<path d="M210 418 C210 310 340 290 428 358" fill="none" stroke="#bde4fa" stroke-width="65"/><path d="M210 420 C210 502 298 545 382 503" fill="none" stroke="#fac8df" stroke-width="65"/><path d="M565 343 C666 278 750 326 750 418" fill="none" stroke="#fbd8b2" stroke-width="65"/><path d="M750 418 C750 520 664 545 584 490" fill="none" stroke="#c7f2c3" stroke-width="65"/>
-<path d="M480 414 C378 264 210 294 210 418 C210 550 382 553 480 414 C578 275 750 280 750 418 C750 557 570 555 480 414" fill="none" stroke="#1b2530" stroke-width="5" stroke-linecap="round"/>
-<g fill="#111b2c" font-family="Georgia,serif" font-style="italic" font-size="36"><text x="105" y="427">Code</text><text x="294" y="430">Build</text><text x="598" y="430">Deploy</text><text x="790" y="427">Server</text><text x="620" y="609">Monitor</text></g>
-<g stroke="#192332" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M154 365 V302 M154 330 H187 V365 M154 302 L133 281 M187 365 L207 343"/><circle cx="154" cy="302" r="8" fill="#cdeaff"/><circle cx="187" cy="365" r="8" fill="#f5c8de"/><circle cx="133" cy="281" r="8" fill="#cdeaff"/><circle cx="207" cy="343" r="8" fill="#cdeaff"/><path d="M335 280 h60 v42 h-60z" fill="#cfe9fb"/><path d="M342 268 l9 -16 10 16 17 -2 2 17 16 10 -12 12 2 18 -17 -1 -12 13 -12 -14 -17 -1 2 -18 -12 -12 16 -10z" transform="translate(55,-10) scale(.7)" fill="#f6cce0"/><path d="M610 286 l34 -16 35 16 v37 l-35 18 -34 -18z" fill="#b9dcf7"/><path d="M610 286 l34 16 35 -16 M644 302 v39"/><path d="M797 345 h54 v80 h-54z" fill="#d8d9e8"/><path d="M807 360 h33 M807 374 h33 M807 388 h25"/><path d="M622 552 v-48 l13 22 13 -35 13 44 13 -20 13 11 h28"/><path d="M735 292 q-20 -22 -40 0 q-28 -5 -29 20 h93 q1 -23 -24 -20z" fill="#d3effb"/></g>
-</svg></div>
-              <div class="cicd-notes">
-                <article>
-                  <h3>What is DevOps?</h3>
-                  <p>A culture and set of practices joining development and operations to deliver software frequently and reliably, with shared ownership.</p>
-                </article>
-                <article>
-                  <h3>What are the core practices?</h3>
-                  <p>Version control, continuous integration, automated testing, continuous delivery, infrastructure as code, observability, and fast feedback.</p>
-                </article>
-                <article>
-                  <h3>CI, delivery, or deployment?</h3>
-                  <dl class="cicd-definitions">
-                    <div><dt>Continuous integration</dt><dd>Merge and validate changes frequently with automated builds and tests.</dd></div>
-                    <div><dt>Continuous delivery</dt><dd>Keep releases deployable, with approval before production.</dd></div>
-                    <div><dt>Continuous deployment</dt><dd>Automatically release passing changes to production.</dd></div>
-                  </dl>
-                </article>
-              </div>
-            </div>
-            <div class="cicd-workflow">
-              <h3>A typical delivery pipeline</h3>
-              <p class="cicd-flow">Code &rarr; Build &amp; test &rarr; Deploy to staging &rarr; Release to production</p>
-              <ol class="bullet-list">
-                <li><strong>Integrate.</strong> Push changes and open a pull request for review.</li>
-                <li><strong>Validate.</strong> Automatically run builds, tests, and code quality checks.</li>
-                <li><strong>Package.</strong> Create a versioned artifact that can be promoted across environments.</li>
-                <li><strong>Deliver.</strong> Deploy to staging, verify the release, and approve the production rollout, or automate it after checks pass.</li>
-                <li><strong>Monitor.</strong> Check application health after deployment and roll back if needed.</li>
-              </ol>
-            </div>
-          </div>
-        </section>
-<section class="section" id="guides" aria-labelledby="guides-heading"><h2 id="guides-heading">Hands-on guides</h2>
-              <article class="content-panel">
-              <h3>Production Deployment Explained</h3>
-              <p>
-                Here is how engineering teams take code from development to production. It all starts with a product manager creating user stories in Jira that explain what the team is building and why — this is where requirements are defined. Engineers take those stories and start coding, commit changes to the GitHub repo, and merge them at the end of the sprint. CI pipelines such as Jenkins or GitLab CI build the application and run automated tests, while tools such as SonarQube analyze code quality and security. The code is packaged into Docker containers for consistent environments. QA tests in the dev environment to catch bugs, then features are deployed to staging/UAT for user acceptance testing. Finally, teams may use canary deployments for gradual rollout, feature flags to control feature exposure, and A/B testing to compare product variants while site reliability engineers monitor performance and respond to issues. The feature is now live for users — that’s generally how features reach your device.
-              </p>
-            </article>
-              <article class="content-panel">
-              <h3>How to Build Your Own JARVIS Interface</h3>
-              <p>Build a voice-enabled personal AI agent in one weekend using nine practical steps. Give it a home, choose an agent framework and model, add your context and memory, then connect skills, tools, communication channels, and a custom interface.</p>
-              <h4>Nine steps to your own JARVIS</h4>
-              <ol>
-                <li><strong>Give it a home.</strong> Use an old laptop, Mac Mini, or cloud server.</li>
-                <li><strong>Install an agent.</strong> Use a framework such as Hermes Agent to turn an AI model into a tool-using agent.</li>
-                <li><strong>Choose its model.</strong> Select Claude, Codex, Gemini, or another supported model based on your needs.</li>
-                <li><strong>Teach it your context.</strong> Explain who you are, what you do, and how your business works. Avoid sharing unnecessary sensitive information.</li>
-                <li><strong>Add persistent memory.</strong> Consider Honcho AI or another memory system to retain useful context across conversations, with controls to inspect and delete it.</li>
-                <li><strong>Give it skills.</strong> Add focused capabilities for the specific jobs you want it to handle.</li>
-                <li><strong>Connect your tools.</strong> Integrate email, calendars, documents, or a browser with least-privilege permissions and approval gates for consequential actions.</li>
-                <li><strong>Connect communication and voice.</strong> Explore Slack, Telegram, or iMessage integrations where supported. Add Hermes Voice and an ElevenLabs voice for spoken interaction.</li>
-                <li><strong>Build the JARVIS interface.</strong> Use a design tool such as Claude to create a custom dashboard, then connect it to your agent and voice interface.</li>
-              </ol>
-              <p><strong>Weekend goal:</strong> A working prototype that can converse, remember approved context, and use connected tools. Production-grade security, reliability, and integrations require additional work.</p>
-            </article>
-</section>
-<section class="section"><div class="content-panel"><p class="eyebrow">Curated resources</p><h2>External Engineering References</h2><p>Explore interactive learning resources, including Protocol Explorer for network packet visualization.</p><p><a href="/references/">Browse engineering references</a></p></div></section>
-<section class="section" aria-labelledby="topics"><h2 id="topics">Core engineering topic maps</h2><div class="knowledge-grid">
-<article class="content-panel"><h3>AWS Cloud</h3><p>EC2, S3, RDS, Lambda, VPC, IAM, CloudFront, Elastic Beanstalk, CloudWatch, Route 53, API Gateway, ECS, and EKS.</p><p>Study the responsibility model, networking, identity, compute choices, storage, observability and costs before combining services into architectures.</p></article>
-<article class="content-panel"><h3>System Design</h3><p>Requirements and trade-offs; modularity, scalability, reliability, latency, availability, databases, caching, load balancing, microservices, APIs, security, monitoring, fault tolerance, recovery, partitioning, messaging, distributed systems, design patterns, CI/CD, containers and cloud cost optimization.</p></article>
-<article class="content-panel"><h3>Docker &amp; DevOps</h3><p>Containers, Dockerfiles, Engine, images, image layers, volumes, networks, registries, multi-stage builds, Compose, security, CI/CD and deployment strategies.</p><p>Build minimal images, pin dependencies, scan artifacts and avoid embedding credentials.</p></article>
-<article class="content-panel"><h3>AI Engineering</h3><p>AI and ML fundamentals, deep learning, NLP, computer vision, neural networks, generative AI, prompt design, cloud AI, agentic systems, AI ethics, explainability, edge AI and conversational AI.</p><p>Connect concepts to evaluation, data quality, security and operational controls.</p></article>
-</div></section></main>
-<footer class="site-footer"><div class="container footer-grid"><div><a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true">HA</span><span class="brand-name">Haftom Alemayehu</span></a><p class="footer-copy">Senior Full Stack Engineer · Cloud Architecture · Technical Leadership</p></div><div><h3>Site</h3><ul><li><a href="/projects/">Projects</a></li><li><a href="/blog/">Articles</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/references/">References</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></div><div><h3>Elsewhere</h3><ul><li><a href="https://www.linkedin.com/in/haftomalemayehu/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/haftomalemayehu" target="_blank" rel="noopener">GitHub</a></li></ul></div></div><div class="container footer-bottom"><span>© 2026 Haftom Alemayehu · systemsunpacked.com</span><span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span></div></footer></div></body></html>
+</main>
+<footer class="site-footer"><div class="container footer-grid"><div><a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true">HA</span><span class="brand-name">Haftom Alemayehu</span></a><p class="footer-copy">Senior Full Stack Engineer · Cloud Architecture · Technical Leadership</p></div><div><h3>Site</h3><ul><li><a href="/projects/">Projects</a></li><li><a href="/blog/">Articles</a></li><li><a href="/knowledge/">Knowledge</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></div><div><h3>Elsewhere</h3><ul><li><a href="https://www.linkedin.com/in/haftomalemayehu/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/haftomalemayehu" target="_blank" rel="noopener">GitHub</a></li></ul></div></div><div class="container footer-bottom"><span>© 2026 Haftom Alemayehu · systemsunpacked.com</span><span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span></div></footer></div></body></html>

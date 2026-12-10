@@ -1,3 +1,5 @@
 /resume /about/ 301
 /resume/ /about/ 301
 /resume/* /about/ 301
+/references /knowledge/ 301
+/references/ /knowledge/ 301
