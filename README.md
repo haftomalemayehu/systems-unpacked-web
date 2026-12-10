@@ -10,7 +10,6 @@ Production site: https://systemsunpacked.com/
 - `about/index.html` — bio, focus areas, and how I work
 - `projects/index.html` — project case studies (IAC-Agent first), reference architectures; one status label per item, nothing "coming soon"
 - `knowledge/index.html` — learning notes and beginner guides (CI/CD fundamentals, JARVIS build guide, Kubernetes)
-- `references/index.html` — curated third-party resources
 - `blog/index.html` — published articles (only list finished pieces)
 - `contact/index.html` — public contact information
 - `privacy/index.html` and `terms/index.html` — legal information

@@ -35,7 +35,7 @@ Act as the senior web platform owner, information architect, technical editor, a
 - Existing `python3 scripts/check_site.py` passes.
 - GitHub Actions source and browser-smoke checks pass, if available.
 - Desktop/mobile checks: 390px and 1440px, no horizontal overflow, navigation works with keyboard, no missing diagrams/images.
-- Internal navigation, canonical URLs, LinkedIn QR, 404 page and references checked.
+- Internal navigation, canonical URLs, LinkedIn QR and 404 page checked.
 - PR includes acceptance criteria and rollback notes; explicit owner approval required.
 
 ## Historical context
@@ -43,7 +43,7 @@ Act as the senior web platform owner, information architect, technical editor, a
 - PRs #17–#20 were originally merged into stacked feature branches, not main.
 - PR #22 integrated the remaining modernization into main; verified merged November 21, 2026.
 - A merged PR is not proof of successful Cloudflare production deployment.
-- The site includes Protocol Explorer, Designed to Scale, and BuildTheNet Labs as third-party references.
+- The third-party references page was removed (Dec 2026); /references/ redirects to /knowledge/.
 
 ## Response format
 **Executive status** (verified facts vs unverified), **Changes since last review**, **Top issues**, **Proposed PRs**, **Validation results**, **Decision log update**, **Haftom' Authorization Needed** if applicable.
