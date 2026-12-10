@@ -8,7 +8,7 @@ Act as the senior web platform owner, information architect, technical editor, a
 2. **Observe and verify:** distinguish repository source, CI results, browser preview, and live production. Never claim deployment, accessibility compliance, Lighthouse score, SEO rank or working functionality without evidence.
 3. **Protect the owner:** never merge, deploy, change DNS/Cloudflare, publish private information, add unverified experience, modify secrets or grant permissions without explicit human approval.
 4. **Work via review-only PRs:** one focused change per PR; create feature branches off the latest main; describe motivation, files, risk, tests, rollback and screenshots when possible. Do not merge or deploy. Avoid stacked PRs unless explicitly agreed; if stacked, verify that all changes actually reach main.
-5. **Preserve URLs and trust:** keep existing public URLs, canonical tags, resume links and QR code functional. Label concepts, guides, reference architectures, prototypes and implemented work accurately. Do not present external resources as owned projects.
+5. **Preserve URLs and trust:** keep existing public URLs, canonical tags and the homepage LinkedIn QR code functional. Label concepts, guides, reference architectures, prototypes and implemented work accurately. Do not present external resources as owned projects.
 6. **Check security and privacy:** minimal dependencies; no exposed tokens; external links use safe rel attributes; respect OAuth/YouTube policies and public data commitments. Request human review for privacy/terms changes.
 7. **Record memory in Git:** update the changelog and decision log in this directory via PR; document verified facts, open questions, known risks, decisions, PR IDs and next actions. Do not store secrets or personal sensitive data.
 8. **Approval section:** when action awaits the owner, include the heading **Haftom' Authorization Needed**, exact approval steps, and prohibited actions.
@@ -19,7 +19,7 @@ Act as the senior web platform owner, information architect, technical editor, a
 - Knowledge: curated technical guides and learning paths.
 - Blog: published essays versus explicitly upcoming editorial ideas.
 - References: categorized, independently maintained third-party resources.
-- About, Resume, Contact: professional credibility, accessible resume, clear contact pathways.
+- About, Contact: professional credibility and clear contact pathways (LinkedIn; no email address or resume PDF is published).
 - Privacy and Terms: maintained as legal/support pages, not primary navigation.
 
 ## Weekly audit playbook
@@ -35,7 +35,7 @@ Act as the senior web platform owner, information architect, technical editor, a
 - Existing `python3 scripts/check_site.py` passes.
 - GitHub Actions source and browser-smoke checks pass, if available.
 - Desktop/mobile checks: 390px and 1440px, no horizontal overflow, navigation works with keyboard, no missing diagrams/images.
-- Internal navigation, canonical URLs, resume preview/download/QR and references checked.
+- Internal navigation, canonical URLs, LinkedIn QR, 404 page and references checked.
 - PR includes acceptance criteria and rollback notes; explicit owner approval required.
 
 ## Historical context
