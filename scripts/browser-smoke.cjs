@@ -1,5 +1,5 @@
 const { chromium } = require('playwright');
-const pages = ['/', '/projects/', '/knowledge/', '/references/', '/about/', '/blog/', '/resume/', '/contact/', '/privacy/', '/terms/'];
+const pages = ['/', '/projects/', '/knowledge/', '/references/', '/about/', '/blog/', '/contact/', '/privacy/', '/terms/'];
 (async () => {
  const browser = await chromium.launch({headless:true});
  let failed = 0;

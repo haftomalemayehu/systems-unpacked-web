@@ -12,11 +12,12 @@ Production site: https://systemsunpacked.com/
 - `knowledge/index.html` — learning notes and beginner guides (CI/CD fundamentals, JARVIS build guide, Kubernetes)
 - `references/index.html` — curated third-party resources
 - `blog/index.html` — published articles (only list finished pieces)
-- `resume/index.html` — public resume viewer (not linked from site navigation)
 - `contact/index.html` — public contact information
 - `privacy/index.html` and `terms/index.html` — legal information
 - `assets/styles.css` — shared styling
-- `assets/resume/` — intentionally public resume PDF, plus the homepage LinkedIn QR SVG
+- `assets/images/` — images, including the homepage LinkedIn QR SVG
+- `404.html` — served by Cloudflare Pages for unknown routes (with a 404 status)
+- `_redirects` — Cloudflare Pages redirects (retired /resume/ URL → /about/)
 
 ## Local preview
 
@@ -42,7 +43,7 @@ The same checks run in GitHub Actions for pull requests and pushes to `main`. Th
 
 The repository is intended to be served as a static site by Cloudflare Pages. Verify the actual Cloudflare Pages project settings before changing deployment configuration. Open a pull request, review the diff and CI results, and obtain human approval before merging to `main`. A merge may trigger automatic production deployment depending on Cloudflare settings. Confirm the deployed commit and check key pages and assets afterward.
 
-Do not commit API keys, OAuth tokens, secrets, private contact details, or private resume versions. The PDF under `assets/resume/` is publicly accessible by design. Changes to publishing integrations and Google OAuth controls are outside the scope of this static site.
+Do not commit API keys, OAuth tokens, secrets, private contact details, email addresses, or resume files. No resume PDF is published; do not re-add one. Changes to publishing integrations and Google OAuth controls are outside the scope of this static site.
 
 ## Content standards
 
